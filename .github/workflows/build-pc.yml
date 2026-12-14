@@ -1,0 +1,17 @@
+name: Build Windows EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyinstaller==6.11.1
+      - run: choco install ffmpeg -y
+      - working-directory: pc
+        run: |
+          $bin = "C:\ProgramData\chocolatey\lib\ffmpeg\tools\ffmpeg\bin"
+          pyinstaller --onefile --windowed --name KinzwTool --add-binary "$bin\ffmpeg.exe;." --add-binary "$bin\ffprobe.exe;." --add-data "assets;assets" app.py
+      - uses: actions/upload-artifact@v4
+        with: { name: KinzwTool-windows, path: pc/dist/KinzwTool.exe }
