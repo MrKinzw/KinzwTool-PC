@@ -6,4 +6,4 @@ crons = ["0 12 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "kinzw"
-database_id = "PUT-DATABASE-ID-HERE"
+database_id = "3ec12838-1bf4-47d6-ba30-f272ef39f9c0"
